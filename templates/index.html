@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>📋 TaskFlow</h1>
+    <div class="header-right">
+        <span>Welcome, {{ session.username }}!</span>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>My Tasks 📝</h2>
+        <p>Manage your daily activities efficiently.</p>
+        <p>Plan your work. Track your progress. Achieve your goals.</p>
+    </section>
+
+    <section class="task-form">
+        <h2 id="formHeading">Add New Task</h2>
+
+        <form id="taskForm">
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter task title"
+                maxlength="150"
+                required
+            >
+
+            <textarea
+                id="taskDescription"
+                placeholder="Enter task description"
+                rows="4"
+            ></textarea>
+
+            <label for="taskDate">Due Date</label>
+            <input type="date" id="taskDate">
+
+            <div class="form-buttons">
+                <button type="submit" id="submitButton">+ Add Task</button>
+                <button type="button" id="cancelButton" hidden>Cancel Edit</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="task-summary">
+        <div class="summary-card total-card">
+            <span>📋</span>
+            <h3 id="totalTasks">0</h3>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="summary-card pending-card">
+            <span>⏳</span>
+            <h3 id="pendingTasks">0</h3>
+            <p>Pending</p>
+        </div>
+
+        <div class="summary-card completed-card">
+            <span>✅</span>
+            <h3 id="completedTasks">0</h3>
+            <p>Completed</p>
+        </div>
+    </section>
+
+    <section class="progress-section">
+        <h2>Task Progress 📊</h2>
+
+        <div class="progress-info">
+            <span>Overall Completion</span>
+            <span id="progressPercentage">0%</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+        </div>
+    </section>
+
+    <section class="task-list-section">
+        <h2>My Task List</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="🔍 Search tasks by title or description..."
+        >
+
+        <div class="filters">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <div id="taskList">
+            <p class="empty-message">Loading tasks...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 TaskFlow | Task Management Application</p>
+    <p>Organize Better. Achieve More.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
